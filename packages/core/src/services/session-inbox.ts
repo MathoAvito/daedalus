@@ -34,6 +34,11 @@ export const INBOX_HOOK_MARKER = "daedalus-inbox";
  * printed anything; an empty line is only a poke to read the mailbox.
  */
 export const INBOX_WAITER_SCRIPT = [
+  // Claude Code kills a waiting Stop hook when the user sends a message, and a
+  // new waiter kills the one before it. Exit 0 on those signals: otherwise the
+  // shell exits 128+signal and Claude shows "Stop hook failed" on every
+  // message. Mail stays in the mailbox for the next waiter.
+  "trap 'exit 0' TERM HUP INT USR1 USR2 URG",
   'fifo="$1"',
   'pidfile="$fifo.pid"',
   'mail="$fifo.mail"',
