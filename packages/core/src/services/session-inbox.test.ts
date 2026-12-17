@@ -76,6 +76,23 @@ describe("session inbox", () => {
     });
   });
 
+  test("a waiter killed by a signal exits 0, so Claude reports no hook failure", async () => {
+    await withHome(async (config) => {
+      const path = await ensureInbox(config, "s1");
+      for (const signal of ["SIGTERM", "SIGHUP", "SIGURG"] as const) {
+        const waiter = startWaiter(path);
+        await waitUntil(async () => Bun.file(`${path}.pid`).exists());
+        await Bun.sleep(50);
+        waiter.child.kill(signal);
+        const [, code] = await waiter.ended;
+        expect(code).toBe(0);
+      }
+      // Nothing was lost: a later waiter still gets the next line.
+      expect(await leaveInInbox(config, "s1", "still here")).toBe(false);
+      expect(await startWaiter(path).ended).toEqual(["still here\n", 2]);
+    });
+  });
+
   test("a new waiter ends the one before it", async () => {
     await withHome(async (config) => {
       const path = await ensureInbox(config, "s1");
@@ -83,7 +100,7 @@ describe("session inbox", () => {
       await waitUntil(async () => Bun.file(`${path}.pid`).exists());
       const second = startWaiter(path);
       const [, firstCode] = await first.ended;
-      expect(firstCode).not.toBe(2);
+      expect(firstCode).toBe(0);
       expect(await waitUntil(() => postToInbox(config, "s1", "due"))).toBe(
         true,
       );
