@@ -1702,7 +1702,7 @@ button:not(
 .markdown-body td {
   border: 1px solid var(--line);
   padding: 7px 9px;
-  text-align: left;
+  text-align: start;
 }
 .markdown-body th {
   background: var(--raised);
@@ -12582,4 +12582,15 @@ button.routine-tick:hover {
 /* On your own thread it is the whole subject, so more of it shows. */
 .threads-card.fork .threads-quote .threads-anchor-text {
   -webkit-line-clamp: 8;
+}
+
+/* Hebrew and Arabic: each paragraph a person types or reads takes its
+   direction from its first strong character, so RTL text aligns right and
+   its punctuation ends up where it belongs. LTR text is unchanged. */
+textarea,
+input:not([type]),
+input[type="text"],
+input[type="search"],
+.markdown-body :is(p, li, blockquote, h1, h2, h3, h4, h5, h6, td, th) {
+  unicode-bidi: plaintext;
 }

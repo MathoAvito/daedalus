@@ -757,6 +757,12 @@
   font-size: 12px;
   padding: 0;
 }
+:where(.mac-board) textarea,
+:where(.mac-board) input:not([type]),
+:where(.mac-board) input[type="text"],
+:where(.mac-board) input[type="search"] {
+  unicode-bidi: plaintext;
+}
 :root[data-theme="light"] :where(.mac-board) input,
 :root[data-theme="light"] :where(.mac-board) textarea,
 :root[data-theme="light"] :where(.mac-board) select {

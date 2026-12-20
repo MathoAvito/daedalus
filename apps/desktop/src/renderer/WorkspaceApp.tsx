@@ -87,6 +87,7 @@ import {
   type LinkRange,
 } from "./terminal-links";
 import { WheelLines, wheelToReports } from "./terminal-wheel";
+import { TerminalBidiAddon } from "./terminal-bidi";
 import { findPathCandidates } from "./terminal-file-links";
 import { repositoryFuzzyScore } from "./repository-search";
 import { ReorderGroup } from "./ReorderGroup";
@@ -1941,6 +1942,8 @@ function TerminalSurface({
         return false;
       });
       terminal.open(container);
+      // Hebrew and Arabic in display order; xterm draws them backwards.
+      terminal.loadAddon(new TerminalBidiAddon());
       container.querySelector(".xterm-screen")?.append(linkLayer);
       terminal.onRender(() => {
         if (hoveredLink) drawLink();

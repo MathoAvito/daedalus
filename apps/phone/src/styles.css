@@ -1262,3 +1262,14 @@ li:has(> .session-row[data-team-member="true"]) {
   background: var(--raised-hover);
   box-shadow: inset 0 0 0 1px var(--line-strong);
 }
+
+/* Hebrew and Arabic: each paragraph a person types or reads takes its
+   direction from its first strong character, so RTL text aligns right and
+   its punctuation ends up where it belongs. LTR text is unchanged. */
+textarea,
+input:not([type]),
+input[type="text"],
+input[type="search"],
+.markdown-body :is(p, li, blockquote, h1, h2, h3, h4, h5, h6, td, th) {
+  unicode-bidi: plaintext;
+}

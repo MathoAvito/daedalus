@@ -5,6 +5,7 @@ import "@xterm/xterm/css/xterm.css";
 import type { TerminalServerMessage } from "@daedalus/protocol";
 import type { PhoneConnection, PhoneTerminal } from "@daedalus/remote-protocol";
 import { AgentStatusDot } from "../../desktop/src/renderer/session-view";
+import { TerminalBidiAddon } from "../../desktop/src/renderer/terminal-bidi";
 import { type SessionRow, statusText } from "./sessions";
 import { Shell } from "./Shell";
 import {
@@ -90,6 +91,8 @@ export function SessionScreen({
     const fit = new FitAddon();
     xterm.loadAddon(fit);
     xterm.open(host.current);
+    // Hebrew and Arabic in display order; xterm draws them backwards.
+    xterm.loadAddon(new TerminalBidiAddon());
     // Typing goes through the message box, which keeps the box and the
     // agent's input line the same; a tap on the terminal opens no keyboard.
     xterm.textarea?.setAttribute("inputmode", "none");
